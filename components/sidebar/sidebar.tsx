@@ -19,6 +19,7 @@ import {
   ShoppingBag,
   Settings,
   Radio,
+  Webcam,
 } from "lucide-react";
 import { useSidebarContext } from "../layout/layout-context";
 import { useRouter } from "next/router";
@@ -87,6 +88,12 @@ export const SidebarWrapper = () => {
                 title="Live Streams"
                 icon={<Radio size={21} strokeWidth={2} />}
                 href="/live-streams"
+              />
+              <SidebarItem
+                isActive={router.pathname === "/video-services"}
+                title="Video Services"
+                icon={<Webcam size={21} strokeWidth={2} />}
+                href="/video-services"
               />
               <SidebarItem
                 isActive={router.pathname === "/chat"}

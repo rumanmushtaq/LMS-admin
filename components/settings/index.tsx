@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Loader2, Settings as SettingsIcon, Percent, Check } from "lucide-react";
 import paymentsService from "../../services/payments";
+import EmailNotificationsSettings from "./email-notifications";
 
 const AREAS: { key: string; label: string; hint: string }[] = [
   { key: "shop", label: "Shop", hint: "Merch / physical goods" },
@@ -203,6 +204,11 @@ export default function SettingsView() {
           </div>
         </div>
       )}
+
+      {/* Separate from the payment form: each switch saves on its own. */}
+      <div className="mt-6 max-w-2xl">
+        <EmailNotificationsSettings />
+      </div>
     </div>
   );
 }
